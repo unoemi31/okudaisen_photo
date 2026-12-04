@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>奥大山自然塾 Photo Share & Presentation | Oku-Daisen Nature School</title>
+<title>奥大山自然塾 Photo Share | Oku-Daisen Nature School</title>
 <style>
   :root {
-    --forest-dark: #1b4332;
-    --forest-main: #2d6a4f;
-    --forest-light: #52b788;
-    --forest-pale: #d8f3dc;
-    --water-blue: #0077b6;
-    --sun-amber: #f59e0b;
-    --bg-light: #f8faf9;
-    --text-dark: #1f2937;
-    --text-muted: #6b7280;
+    --brand-primary: #1e3f32;
+    --brand-hover: #142b22;
+    --brand-tint: #f2f6f4;
+    --accent-color: #c27803;
+    --bg-canvas: #f7f8f7;
+    --surface: #ffffff;
+    --border-subtle: #e2e6e4;
+    --border-strong: #c5cdc9;
+    --text-main: #181c1a;
+    --text-sub: #5c6661;
     --white: #ffffff;
   }
 
@@ -25,25 +26,25 @@
   }
 
   body {
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-light);
-    color: var(--text-dark);
-    line-height: 1.5;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ヘッダー＆モード切替ナビ */
+  /* ヘッダー（フラット・ボーダー区切り） */
   header {
-    background: linear-gradient(135deg, var(--forest-dark), var(--forest-main));
-    color: var(--white);
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border-subtle);
     padding: 14px 20px;
     position: sticky;
     top: 0;
     z-index: 50;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
 
   .header-inner {
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -53,140 +54,141 @@
   }
 
   .brand h1 {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
+    color: var(--brand-primary);
   }
 
   .brand p {
-    font-size: 12px;
-    opacity: 0.85;
+    font-size: 11px;
+    color: var(--text-sub);
+    letter-spacing: 0.02em;
   }
 
+  /* フラットなセグメントタブ */
   .mode-tabs {
     display: flex;
-    background: rgba(0, 0, 0, 0.25);
-    padding: 4px;
-    border-radius: 30px;
-    gap: 4px;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    padding: 3px;
+    border-radius: 6px;
+    gap: 2px;
   }
 
   .tab-btn {
     border: none;
     background: transparent;
-    color: rgba(255, 255, 255, 0.85);
-    padding: 8px 16px;
-    border-radius: 25px;
-    font-size: 13px;
-    font-weight: 700;
+    color: var(--text-sub);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.15s, color 0.15s;
     display: flex;
     align-items: center;
     gap: 6px;
   }
 
   .tab-btn.active {
-    background: var(--white);
-    color: var(--forest-dark);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    background-color: var(--brand-primary);
+    color: var(--white);
   }
 
   /* メインコンテナ */
   main {
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 24px 16px 60px;
+    padding: 32px 16px 64px;
   }
 
   .view-section {
     display: none;
-    animation: fadeIn 0.25s ease-out;
   }
 
   .view-section.active {
     display: block;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
   /* ============================
-     1. 参加者投稿画面（スマホ最適化）
+     1. 参加者投稿画面（ミニマル＆フラット）
   ============================ */
   .post-card {
-    max-width: 480px;
+    max-width: 460px;
     margin: 0 auto;
-    background: var(--white);
-    border-radius: 20px;
-    padding: 24px 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 32px 24px;
   }
 
-  .step-badge {
+  .step-tag {
     display: inline-block;
-    background: var(--forest-pale);
-    color: var(--forest-dark);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--brand-primary);
+    background-color: var(--brand-tint);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
   }
 
   .post-title {
     font-size: 20px;
     font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
     margin-bottom: 4px;
   }
 
   .post-subtitle {
     font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 20px;
+    color: var(--text-sub);
+    margin-bottom: 24px;
   }
 
-  /* 写真選択エリア */
+  /* 写真選択エリア（フラット枠線） */
   .photo-upload-box {
-    border: 2px dashed #95d5b2;
-    background: #f0fdf4;
-    border-radius: 16px;
-    padding: 28px 16px;
+    border: 1.5px dashed var(--border-strong);
+    background-color: var(--bg-canvas);
+    border-radius: 6px;
+    padding: 36px 16px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.15s, background-color 0.15s;
     position: relative;
     overflow: hidden;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
   .photo-upload-box:hover {
-    background: #dcfce7;
-    border-color: var(--forest-main);
+    border-color: var(--brand-primary);
+    background-color: var(--brand-tint);
   }
 
   .photo-upload-box input[type="file"] {
     display: none;
   }
 
-  .upload-icon {
-    font-size: 36px;
-    margin-bottom: 8px;
-    display: block;
+  .upload-icon-svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--brand-primary);
+    margin-bottom: 10px;
   }
 
   .upload-label-ja {
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--forest-dark);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
     display: block;
   }
 
   .upload-label-en {
     font-size: 12px;
-    color: var(--forest-main);
+    color: var(--text-sub);
     display: block;
     margin-top: 2px;
   }
@@ -200,7 +202,7 @@
     width: 100%;
     max-height: 300px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 4px;
     display: block;
   }
 
@@ -208,24 +210,26 @@
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgba(0, 0, 0, 0.7);
+    background-color: rgba(24, 28, 26, 0.85);
     color: var(--white);
     border: none;
     padding: 6px 12px;
-    border-radius: 20px;
+    border-radius: 4px;
     font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
   }
 
   /* フォーム入力 */
   .form-group {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
 
   .form-group label {
     display: block;
-    font-weight: 700;
-    font-size: 14px;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--text-main);
     margin-bottom: 6px;
   }
 
@@ -233,52 +237,53 @@
     display: block;
     font-weight: 400;
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-sub);
   }
 
   .form-control {
     width: 100%;
-    border: 1px solid #d1d5db;
-    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
     padding: 12px 14px;
     font-size: 15px;
     font-family: inherit;
-    background: #f9fafb;
+    background-color: var(--surface);
+    color: var(--text-main);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.15s;
   }
 
   .form-control:focus {
-    border-color: var(--forest-main);
-    background: var(--white);
+    border-color: var(--brand-primary);
   }
 
+  /* フラットボタン */
   .submit-btn {
     width: 100%;
-    background: linear-gradient(135deg, var(--forest-main), var(--forest-light));
+    background-color: var(--brand-primary);
     color: var(--white);
     border: none;
-    border-radius: 14px;
-    padding: 15px;
-    font-size: 16px;
-    font-weight: 700;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
-    transition: transform 0.1s;
+    transition: background-color 0.15s;
   }
 
-  .submit-btn:active {
-    transform: scale(0.98);
+  .submit-btn:hover {
+    background-color: var(--brand-hover);
   }
 
   /* 広報・報告書利用の注意書き */
   .privacy-notice {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid #f3f4f6;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
     font-size: 11.5px;
-    color: var(--text-muted);
-    line-height: 1.55;
+    color: var(--text-sub);
+    line-height: 1.6;
   }
 
   .privacy-notice p + p {
@@ -289,41 +294,50 @@
   .success-banner {
     display: none;
     text-align: center;
-    padding: 28px 12px;
+    padding: 24px 8px;
   }
 
-  .success-banner .check-icon {
-    font-size: 48px;
-    margin-bottom: 12px;
+  .check-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--brand-tint);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
   }
 
   .success-banner h3 {
-    font-size: 19px;
-    color: var(--forest-dark);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
     margin-bottom: 8px;
   }
 
   .success-banner p {
     font-size: 13.5px;
-    color: var(--text-muted);
+    color: var(--text-sub);
     margin-bottom: 24px;
     line-height: 1.6;
   }
 
   .repost-link-btn {
-    background: none;
-    border: 1px solid #d1d5db;
-    color: var(--text-muted);
-    padding: 8px 18px;
-    border-radius: 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    padding: 9px 18px;
+    border-radius: 6px;
     font-size: 12.5px;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.15s, border-color 0.15s;
   }
 
   .repost-link-btn:hover {
-    border-color: var(--forest-main);
-    color: var(--forest-dark);
+    background-color: var(--bg-canvas);
+    border-color: var(--text-main);
   }
 
   /* トースト通知 */
@@ -331,16 +345,16 @@
     position: fixed;
     bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(31, 41, 55, 0.92);
+    transform: translateX(-50%) translateY(16px);
+    background-color: var(--text-main);
     color: var(--white);
     padding: 10px 20px;
-    border-radius: 24px;
+    border-radius: 6px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s, transform 0.25s;
+    transition: opacity 0.2s, transform 0.2s;
     z-index: 200;
     white-space: nowrap;
   }
@@ -351,40 +365,48 @@
   }
 
   /* ============================
-     2. 発表用ギャラリー（プロジェクター最適化）
+     2. 発表用ギャラリー（グリッド・フラット）
   ============================ */
   .gallery-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+    align-items: flex-end;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 24px;
     gap: 12px;
   }
 
   .gallery-title h2 {
-    font-size: 22px;
-    color: var(--forest-dark);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
   }
 
   .gallery-title p {
-    font-size: 13px;
-    color: var(--text-muted);
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
   }
 
   .start-slideshow-btn {
-    background: var(--sun-amber);
+    background-color: var(--brand-primary);
     color: var(--white);
     border: none;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-weight: 700;
-    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    transition: background-color 0.15s;
+  }
+
+  .start-slideshow-btn:hover {
+    background-color: var(--brand-hover);
   }
 
   .photo-grid {
@@ -394,26 +416,25 @@
   }
 
   .photo-item {
-    background: var(--white);
-    border-radius: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: border-color 0.15s;
     display: flex;
     flex-direction: column;
   }
 
   .photo-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-color: var(--brand-primary);
   }
 
   .photo-thumb-wrap {
     position: relative;
     width: 100%;
-    padding-top: 68%;
-    background: #e5e7eb;
+    padding-top: 66.6%;
+    background-color: #ebeeec;
     overflow: hidden;
   }
 
@@ -430,35 +451,34 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(27, 67, 50, 0.85);
+    background-color: rgba(24, 28, 26, 0.78);
     color: var(--white);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
   }
 
   .photo-meta {
-    padding: 12px 16px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .author-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--forest-dark);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
   }
 
   /* ============================
-     3. 全画面スライドショー（プロジェクター投影モード：写真最大化・上下レイアウト）
+     3. 全画面スライドショー（プロジェクター投影モード）
   ============================ */
   .lightbox {
     display: none;
     position: fixed;
     inset: 0;
-    background: #0a0f18;
+    background-color: #111312;
     z-index: 100;
     color: var(--white);
     flex-direction: column;
@@ -472,25 +492,31 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
-    background: rgba(255, 255, 255, 0.04);
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     flex-shrink: 0;
   }
 
   .slide-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: #95d5b2;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #a3b1aa;
   }
 
   .close-lightbox {
-    background: rgba(255, 255, 255, 0.15);
-    border: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     color: var(--white);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-size: 12.5px;
     cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .close-lightbox:hover {
+    background-color: rgba(255, 255, 255, 0.1);
   }
 
   .lightbox-body {
@@ -499,7 +525,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px 64px 16px;
+    padding: 12px 68px 18px;
     overflow: hidden;
     position: relative;
   }
@@ -516,58 +542,59 @@
   .slide-image-area img {
     max-width: 100%;
     max-height: 82vh;
-    border-radius: 8px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+    border-radius: 2px;
     object-fit: contain;
   }
 
   .slide-bottom-caption {
-    margin-top: 10px;
+    margin-top: 12px;
     text-align: center;
     flex-shrink: 0;
   }
 
   .slide-author-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 6px 18px;
-    border-radius: 30px;
+    display: inline-block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
     font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: #f3f4f6;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #e5e9e7;
   }
 
   .nav-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     color: var(--white);
-    border: none;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    font-size: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    font-size: 20px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s;
+    transition: background-color 0.15s;
     z-index: 10;
   }
 
   .nav-arrow:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.2);
   }
 
-  .nav-prev { left: 12px; }
-  .nav-next { right: 12px; }
+  .nav-prev { left: 14px; }
+  .nav-next { right: 14px; }
 
   @media (max-width: 768px) {
+    main {
+      padding: 20px 12px 48px;
+    }
+    .post-card {
+      padding: 24px 18px;
+    }
     .lightbox-body {
       padding: 8px 16px 14px;
     }
@@ -575,12 +602,11 @@
       max-height: 75vh;
     }
     .slide-author-badge {
-      font-size: 13px;
-      padding: 5px 14px;
+      font-size: 13.5px;
     }
     .nav-arrow {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       font-size: 18px;
     }
   }
@@ -591,15 +617,15 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <h1>🏔️ 奥大山自然塾 Photo Share</h1>
+      <h1>奥大山自然塾 Photo Share</h1>
       <p>Oku-Daisen Nature School — My Favorite Shot of Okudaisen</p>
     </div>
     <div class="mode-tabs">
       <button class="tab-btn active" id="tabPost" onclick="switchMode('post')">
-        📱 投稿 / Post
+        投稿 / Post
       </button>
       <button class="tab-btn" id="tabGallery" onclick="switchMode('gallery')">
-        📽️ 発表画面 / Gallery (<span id="countBadge">3</span>)
+        発表画面 / Gallery (<span id="countBadge">3</span>)
       </button>
     </div>
   </div>
@@ -610,7 +636,7 @@
   <section id="viewPost" class="view-section active">
     <div class="post-card">
       <div id="postFormContainer">
-        <span class="step-badge">1人1枚・メールアドレス不要 / One per person, No email</span>
+        <span class="step-tag">1人1枚・メールアドレス不要 / One per person, No email</span>
         <h2 class="post-title">奥大山で見つけた とっておきの1枚</h2>
         <p class="post-subtitle">My Favorite Shot of Okudaisen — Upload here!</p>
 
@@ -618,7 +644,10 @@
         <div class="photo-upload-box" onclick="document.getElementById('photoInput').click()">
           <input type="file" id="photoInput" accept="image/*" onchange="handleImageSelect(event)">
           <div id="uploadPlaceholder">
-            <span class="upload-icon">📸</span>
+            <svg class="upload-icon-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
             <span class="upload-label-ja">タップして写真を選ぶ（または撮影）</span>
             <span class="upload-label-en">Tap to select or take a photo</span>
           </div>
@@ -638,7 +667,7 @@
         </div>
 
         <button type="button" class="submit-btn" onclick="submitPhoto()">
-          写真を送信する / Submit Photo 🚀
+          写真を送信する / Submit Photo
         </button>
 
         <!-- 広報・報告書利用の注意書き -->
@@ -650,9 +679,13 @@
 
       <!-- 送信完了画面 -->
       <div class="success-banner" id="successBanner">
-        <div class="check-icon">🎉</div>
-        <h3>送信完了しました！ / Thank you!</h3>
-        <p>スクリーンでの発表をお楽しみに！<br>Please look forward to the presentation on the screen!</p>
+        <div class="check-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3>送信完了しました / Thank you</h3>
+        <p>スクリーンでの発表をお楽しみに。<br>Please look forward to the presentation on the screen.</p>
         <button type="button" class="repost-link-btn" onclick="resetForm()">
           別の写真に変更する / Change to another photo
         </button>
@@ -668,7 +701,10 @@
         <p>写真をクリックするとプロジェクター用の全画面スライドショーが開きます（Click any photo to present）</p>
       </div>
       <button class="start-slideshow-btn" onclick="openLightbox(0)">
-        ▶️ 最初から発表を始める / Start Slideshow
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        最初から発表を始める / Start Slideshow
       </button>
     </div>
 
@@ -678,11 +714,11 @@
   </section>
 </main>
 
-<!-- 3. 全画面プロジェクター投影スライドショー（写真最大化・下部名前のみ） -->
+<!-- 3. 全画面プロジェクター投影スライドショー -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-top">
     <span class="slide-counter" id="slideCounter">1 / 3</span>
-    <button class="close-lightbox" onclick="closeLightbox()">✕ 閉じる / Close (ESC)</button>
+    <button class="close-lightbox" onclick="closeLightbox()">閉じる / Close (ESC)</button>
   </div>
   <div class="lightbox-body">
     <button class="nav-arrow nav-prev" onclick="changeSlide(-1)" aria-label="前へ">‹</button>
@@ -690,10 +726,7 @@
       <img id="slideImg" src="" alt="Presentation Photo">
     </div>
     <div class="slide-bottom-caption">
-      <div class="slide-author-badge">
-        <span>👤</span>
-        <span id="slideAuthor">Name</span>
-      </div>
+      <div class="slide-author-badge" id="slideAuthor">Name</div>
     </div>
     <button class="nav-arrow nav-next" onclick="changeSlide(1)" aria-label="次へ">›</button>
   </div>
@@ -703,40 +736,34 @@
 <div class="toast-msg" id="toastMsg"></div>
 
 <script>
-  // デモ用の初期データ
+  // デモ用の初期データ（フラットなトーンのサンプル画像）
   const entries = [
     {
       author: "Minh (ベトナム / Vietnam)",
-      image: createSampleSvg("#2d6a4f", "#74c69d", "🌲 Beech Forest Walk")
+      image: createSampleSvg("#2b4c3f", "Beech Forest Walk")
     },
     {
       author: "Sarah (アメリカ / USA)",
-      image: createSampleSvg("#0077b6", "#90e0ef", "🏔️ Mt. Daisen View")
+      image: createSampleSvg("#2c4a5e", "Mt. Daisen South Wall")
     },
     {
       author: "Chen (台湾 / Taiwan)",
-      image: createSampleSvg("#386641", "#a7c957", "💧 Kitazawa Stream")
+      image: createSampleSvg("#3d523a", "Kitazawa Stream")
     }
   ];
 
   let selectedImageDataUrl = "";
   let currentSlideIndex = 0;
 
-  // サンプル用の綺麗なグラデーション画像生成
-  function createSampleSvg(c1, c2, label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${c1}"/>
-          <stop offset="100%" stop-color="${c2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="540" fill="url(#g)"/>
-      <circle cx="650" cy="120" r="60" fill="rgba(255,255,255,0.2)"/>
-      <polygon points="100,540 350,220 600,540" fill="rgba(0,0,0,0.18)"/>
-      <polygon points="320,540 540,260 760,540" fill="rgba(0,0,0,0.25)"/>
-      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="bold">${label}</text>
-      <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="sans-serif" font-size="18">Oku-Daisen Sample Photo</text>
+  // フラットなベクター風景サンプル生成
+  function createSampleSvg(bgColor, label) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
+      <rect width="800" height="533" fill="${bgColor}"/>
+      <circle cx="630" cy="130" r="44" fill="rgba(255,255,255,0.12)"/>
+      <polygon points="80,533 340,220 600,533" fill="rgba(255,255,255,0.08)"/>
+      <polygon points="310,533 540,255 770,533" fill="rgba(0,0,0,0.16)"/>
+      <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="1">${label}</text>
+      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" letter-spacing="1">OKU-DAISEN SAMPLE PHOTO</text>
     </svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
@@ -832,10 +859,10 @@
       card.innerHTML = `
         <div class="photo-thumb-wrap">
           <img src="${item.image}" alt="${escapeHtml(item.author)}">
-          <span class="entry-number">#${index + 1}</span>
+          <span class="entry-number">0${index + 1}</span>
         </div>
         <div class="photo-meta">
-          <div class="author-name">👤 ${escapeHtml(item.author)}</div>
+          <div class="author-name">${escapeHtml(item.author)}</div>
         </div>
       `;
       grid.appendChild(card);
