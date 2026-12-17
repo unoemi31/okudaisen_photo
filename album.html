@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>奥大山自然塾 Photo Share | 思い出アルバム Album</title>
+<style>
+  :root {
+    --brand-primary: #064d40;
+    --brand-hover: #04382e;
+    --brand-tint: #eef5f3;
+    --bg-canvas: #ffffff;
+    --surface: #ffffff;
+    --border-subtle: #e5e9e7;
+    --border-strong: #c8d1ce;
+    --text-main: #18221f;
+    --text-sub: #5c6864;
+    --white: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  }
+
+  /* ヘッダー（左右いっぱいの全画面幅） */
+  header {
+    width: 100%;
+    background-color: var(--brand-primary);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-banner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-emblem {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-title-svg {
+    height: 38px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .header-mountain-svg {
+    width: 130px;
+    height: 48px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+
+  .album-header {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 16px;
+  }
+
+  .album-header h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .album-header p {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  .album-notice-box {
+    background-color: var(--brand-tint);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .photo-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-thumb-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 66.6%;
+    background-color: #ebeeec;
+    overflow: hidden;
+  }
+
+  .photo-thumb-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .staff-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--brand-primary);
+    color: var(--white);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .entry-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(24, 28, 26, 0.78);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .photo-meta-row {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .author-name {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .dl-single-btn {
+    background-color: #f6f8f7;
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .dl-single-btn:hover {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--white);
+  }
+
+  @media (max-width: 600px) {
+    .header-mountain-svg { width: 100px; height: 42px; }
+    .brand-emblem { width: 38px; height: 38px; }
+    .brand-title-svg { height: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-banner">
+    <div class="brand-row">
+      <img src="mark.svg" alt="奥大山自然塾" class="brand-emblem" onerror="this.style.display='none'">
+      <img src="title.svg" alt="奥大山自然塾 PHOTO SHARE" class="brand-title-svg" onerror="this.outerHTML='<div><h1 style=\'font-size:18px;margin:0;\'>奥大山自然塾</h1><p style=\'font-size:10px;letter-spacing:0.12em;margin:0;opacity:0.85;\'>PHOTO SHARE</p></div>'">
+    </div>
+    <img src="ill.svg" alt="" class="header-mountain-svg" aria-hidden="true" onerror="this.style.display='none'">
+  </div>
+</header>
+
+<main>
+  <div class="album-header">
+    <h2>本日の思い出アルバム / Today's Photo Album</h2>
+    <p id="albumDateSub">お好きな写真をダウンロードして保存できます（Tap Save to download photos）</p>
+  </div>
+
+  <div class="album-notice-box">
+    <strong>保存方法 / How to save:</strong> 各写真の「保存 / Save」ボタンを押すとダウンロードできます（iPhoneの場合は、画像を長押しして「写真に保存」も選べます）。
+  </div>
+
+  <div class="photo-grid" id="albumGrid"></div>
+</main>
+
+<script>
+  function createSampleSvg(bgHex, labelText) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
+      <rect width="800" height="533" fill="${bgHex}"/>
+      <polygon points="0,533 260,210 520,533" fill="rgba(255,255,255,0.08)"/>
+      <polygon points="280,533 560,170 800,533" fill="rgba(255,255,255,0.14)"/>
+      <circle cx="650" cy="110" r="32" fill="rgba(255,255,255,0.18)"/>
+      <text x="400" y="485" font-family="sans-serif" font-size="18" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="2">${labelText}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  const allPhotos = [
+    { author: "Staff Photo / 集合写真", image: createSampleSvg("#4a4238", "Group Photo at Okudaisen"), isStaff: true },
+    { author: "Minh (ベトナム / Vietnam)", image: createSampleSvg("#2b4c3f", "Beech Forest Walk"), isStaff: false },
+    { author: "Sarah (アメリカ / USA)", image: createSampleSvg("#2c4a5e", "Mt. Daisen South Wall"), isStaff: false },
+    { author: "Chen (台湾 / Taiwan)", image: createSampleSvg("#3d523a", "Kitazawa Stream"), isStaff: false }
+  ];
+
+  window.onload = () => {
+    const params = new URLSearchParams(window.location.search);
+    const dateParam = params.get("date");
+    if (dateParam) {
+      document.getElementById("albumDateSub").textContent = `${dateParam} 開催分：お好きな写真をダウンロードして保存できます`;
+    }
+
+    const grid = document.getElementById("albumGrid");
+    let guestIdx = 1;
+    allPhotos.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "photo-item";
+      const badgeHtml = item.isStaff
+        ? `<span class="staff-badge">STAFF</span>`
+        : `<span class="entry-number">0${guestIdx++}</span>`;
+
+      card.innerHTML = `
+        <div class="photo-thumb-wrap">
+          <img src="${item.image}" alt="${item.author}">
+          ${badgeHtml}
+        </div>
+        <div class="photo-meta-row">
+          <div class="author-name">${item.author}</div>
+          <a href="${item.image}" download="okudaisen_${index + 1}.png" class="dl-single-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            保存 / Save
+          </a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  };
+</script>
+</body>
+</html>

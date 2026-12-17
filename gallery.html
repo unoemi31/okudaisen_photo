@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>奥大山自然塾 Photo Share | 発表ギャラリー Gallery</title>
+<style>
+  :root {
+    --brand-primary: #064d40;
+    --brand-hover: #04382e;
+    --brand-tint: #eef5f3;
+    --accent-teal: #009c8a;
+    --bg-canvas: #ffffff;
+    --surface: #ffffff;
+    --border-subtle: #e5e9e7;
+    --border-strong: #c8d1ce;
+    --text-main: #18221f;
+    --text-sub: #5c6864;
+    --white: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  }
+
+  /* ヘッダー（左右いっぱいの全画面幅） */
+  header {
+    width: 100%;
+    background-color: var(--brand-primary);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-banner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-emblem {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-title-svg {
+    height: 38px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .header-mountain-svg {
+    width: 130px;
+    height: 48px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+
+  .gallery-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  .gallery-title h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .gallery-title p {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background-color: var(--brand-primary);
+    color: var(--white);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--brand-hover);
+  }
+
+  .btn-outline {
+    background-color: var(--surface);
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-primary);
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--brand-tint);
+  }
+
+  /* スタッフ写真追加パネル */
+  .staff-panel {
+    display: none;
+    background-color: var(--surface);
+    border: 1px solid var(--brand-primary);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  .staff-panel.open {
+    display: block;
+  }
+
+  .staff-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .staff-panel-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-primary);
+  }
+
+  .staff-drop-area {
+    border: 1.5px dashed var(--border-strong);
+    background-color: #f6f8f7;
+    border-radius: 6px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+
+  .staff-drop-area:hover {
+    border-color: var(--brand-primary);
+    background-color: var(--brand-tint);
+  }
+
+  /* 写真グリッド */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .photo-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-item:hover {
+    border-color: var(--brand-primary);
+  }
+
+  .photo-thumb-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 66.6%;
+    background-color: #ebeeec;
+    overflow: hidden;
+  }
+
+  .photo-thumb-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .entry-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(24, 28, 26, 0.78);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .photo-meta {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* スライドショー */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: #111312;
+    z-index: 100;
+    color: var(--white);
+    flex-direction: column;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .close-lightbox {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--white);
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .lightbox-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 60px 18px;
+    position: relative;
+  }
+
+  .slide-image-area img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+
+  .slide-author-badge {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #e5e9e7;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
+  }
+
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .nav-prev { left: 14px; }
+  .nav-next { right: 14px; }
+
+  /* 今日のアルバムQRモーダル */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 150;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .qr-modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .qr-modal h3 {
+    font-size: 17px;
+    color: var(--brand-primary);
+    margin-bottom: 6px;
+  }
+
+  .qr-modal p {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .qr-img-wrap {
+    background: #f6f8f7;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 16px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .qr-img-wrap img {
+    width: 200px;
+    height: 200px;
+    display: block;
+  }
+
+  .qr-url-text {
+    font-size: 11px;
+    color: var(--text-sub);
+    word-break: break-all;
+    margin-bottom: 18px;
+  }
+
+  .toast-msg {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background-color: var(--text-main);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .header-mountain-svg { width: 100px; height: 42px; }
+    .brand-emblem { width: 38px; height: 38px; }
+    .brand-title-svg { height: 32px; }
+    .lightbox-body { padding: 8px 16px 14px; }
+    .nav-arrow { width: 36px; height: 36px; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-banner">
+    <div class="brand-row">
+      <img src="mark.svg" alt="奥大山自然塾" class="brand-emblem" onerror="this.style.display='none'">
+      <img src="title.svg" alt="奥大山自然塾 PHOTO SHARE" class="brand-title-svg" onerror="this.outerHTML='<div><h1 style=\'font-size:18px;margin:0;\'>奥大山自然塾</h1><p style=\'font-size:10px;letter-spacing:0.12em;margin:0;opacity:0.85;\'>PHOTO SHARE</p></div>'">
+    </div>
+    <img src="ill.svg" alt="" class="header-mountain-svg" aria-hidden="true" onerror="this.style.display='none'">
+  </div>
+</header>
+
+<main>
+  <div class="gallery-header">
+    <div class="gallery-title">
+      <h2>奥大山で見つけた とっておきの1枚（発表用）</h2>
+      <p>参加者の写真が表示されます。写真をクリックすると全画面スライドショーが開きます。</p>
+    </div>
+    <div class="action-buttons">
+      <button class="btn-outline" onclick="toggleStaffPanel()">
+        ＋ 運営スタッフ用：写真を追加
+      </button>
+      <button class="btn-outline" onclick="openQrModal()">
+        今日の保存ページQRを表示
+      </button>
+      <button class="btn-primary" onclick="openLightbox(0)">
+        ▶ 最初から発表を始める
+      </button>
+    </div>
+  </div>
+
+  <!-- 運営スタッフ用：写真追加パネル -->
+  <div class="staff-panel" id="staffPanel">
+    <div class="staff-panel-header">
+      <h3>運営スタッフ用：集合写真・活動写真の追加</h3>
+      <button type="button" class="btn-outline" style="padding: 4px 10px; font-size: 12px;" onclick="toggleStaffPanel()">閉じる</button>
+    </div>
+    <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 10px;">
+      ここで追加した写真は発表スライドショーには混ざらず、終了後の「思い出アルバム（保存ページ）」にのみ反映されます。
+    </p>
+    <div class="staff-drop-area" onclick="document.getElementById('staffPhotoInput').click()">
+      <input type="file" id="staffPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleStaffUpload(event)">
+      <div style="font-weight: 600; font-size: 14px;">タップして写真を選択（複数枚まとめて選択可）</div>
+      <div style="font-size: 12px; color: var(--text-sub); margin-top: 2px;">Select multiple photos from your phone or PC</div>
+    </div>
+  </div>
+
+  <div class="photo-grid" id="photoGrid"></div>
+</main>
+
+<!-- 全画面スライドショー -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-top">
+    <span id="slideCounter">1 / 3</span>
+    <button class="close-lightbox" onclick="closeLightbox()">閉じる / Close (ESC)</button>
+  </div>
+  <div class="lightbox-body">
+    <button class="nav-arrow nav-prev" onclick="changeSlide(-1)" aria-label="前へ">‹</button>
+    <div class="slide-image-area">
+      <img id="slideImg" src="" alt="Presentation Photo">
+    </div>
+    <div class="slide-author-badge" id="slideAuthor">Author</div>
+    <button class="nav-arrow nav-next" onclick="changeSlide(1)" aria-label="次へ">›</button>
+  </div>
+</div>
+
+<!-- 今日の思い出アルバム QRコードモーダル -->
+<div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+  <div class="qr-modal">
+    <h3>本日の思い出アルバム QRコード</h3>
+    <p>プログラム終了時に、参加者の皆さんへこのQRコードを読み取ってもらってください（<span id="qrDateLabel"></span>分のみ表示）。</p>
+    <div class="qr-img-wrap">
+      <img id="qrCodeImg" src="" alt="Album QR Code">
+    </div>
+    <div class="qr-url-text" id="qrUrlText"></div>
+    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="closeQrModal()">閉じる</button>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<script>
+  function createSampleSvg(bgHex, labelText) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
+      <rect width="800" height="533" fill="${bgHex}"/>
+      <polygon points="0,533 260,210 520,533" fill="rgba(255,255,255,0.08)"/>
+      <polygon points="280,533 560,170 800,533" fill="rgba(255,255,255,0.14)"/>
+      <circle cx="650" cy="110" r="32" fill="rgba(255,255,255,0.18)"/>
+      <text x="400" y="485" font-family="sans-serif" font-size="18" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="2">${labelText}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  const entries = [
+    { author: "Minh (ベトナム / Vietnam)", image: createSampleSvg("#2b4c3f", "Beech Forest Walk") },
+    { author: "Sarah (アメリカ / USA)", image: createSampleSvg("#2c4a5e", "Mt. Daisen South Wall") },
+    { author: "Chen (台湾 / Taiwan)", image: createSampleSvg("#3d523a", "Kitazawa Stream") }
+  ];
+
+  let currentSlideIndex = 0;
+
+  window.onload = () => {
+    renderGallery();
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById("toastMsg");
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById("photoGrid");
+    grid.innerHTML = "";
+    entries.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "photo-item";
+      card.onclick = () => openLightbox(index);
+      card.innerHTML = `
+        <div class="photo-thumb-wrap">
+          <img src="${item.image}" alt="${item.author}">
+          <span class="entry-number">0${index + 1}</span>
+        </div>
+        <div class="photo-meta">${item.author}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function toggleStaffPanel() {
+    document.getElementById("staffPanel").classList.toggle("open");
+  }
+
+  function handleStaffUpload(event) {
+    const files = Array.from(event.target.files);
+    if (!files.length) return;
+    showToast(`${files.length}枚の写真を保存ページ用に追加しました（デモ）`);
+    event.target.value = "";
+  }
+
+  function openQrModal() {
+    const today = new Date().toISOString().slice(0, 10);
+    const baseUrl = window.location.href.replace(/gallery\.html.*$/, "album.html");
+    const albumUrl = `${baseUrl}?date=${today}`;
+    document.getElementById("qrDateLabel").textContent = today;
+    document.getElementById("qrUrlText").textContent = albumUrl;
+    document.getElementById("qrCodeImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(albumUrl)}`;
+    document.getElementById("qrModal").classList.add("open");
+  }
+
+  function closeQrModal() {
+    document.getElementById("qrModal").classList.remove("open");
+  }
+
+  function openLightbox(index) {
+    currentSlideIndex = index;
+    updateSlideContent();
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+
+  function changeSlide(step) {
+    currentSlideIndex = (currentSlideIndex + step + entries.length) % entries.length;
+    updateSlideContent();
+  }
+
+  function updateSlideContent() {
+    const item = entries[currentSlideIndex];
+    document.getElementById("slideCounter").textContent = `${currentSlideIndex + 1} / ${entries.length}`;
+    document.getElementById("slideImg").src = item.image;
+    document.getElementById("slideAuthor").textContent = item.author;
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("lightbox").classList.contains("open")) return;
+    if (e.key === "ArrowRight") changeSlide(1);
+    if (e.key === "ArrowLeft") changeSlide(-1);
+    if (e.key === "Escape") closeLightbox();
+  });
+</script>
+</body>
+</html>
