@@ -6,101 +6,112 @@
 <title>奥大山自然塾 Photo Share | Oku-Daisen Nature School</title>
 <style>
   :root {
-    --brand-primary: #1e3f32;
-    --brand-hover: #142b22;
-    --brand-tint: #f2f6f4;
-    --accent-color: #c27803;
-    --bg-canvas: #f7f8f7;
+    --brand-primary: #064d40;
+    --brand-hover: #04382e;
+    --brand-tint: #eef5f3;
+    --accent-teal: #009c8a;
+    --accent-sun: #f09e3e;
+    --bg-canvas: #ffffff;
     --surface: #ffffff;
-    --border-subtle: #e2e6e4;
-    --border-strong: #c5cdc9;
-    --text-main: #181c1a;
-    --text-sub: #5c6661;
+    --border-subtle: #e5e9e7;
+    --border-strong: #c8d1ce;
+    --text-main: #18221f;
+    --text-sub: #5c6864;
     --white: #ffffff;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
-    background-color: var(--bg-canvas);
-    color: var(--text-main);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ヘッダー（フラット・ボーダー区切り） */
+  /* ヘッダー（深いフォレストグリーン・大山イラスト付き） */
   header {
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 14px 20px;
+    background-color: var(--brand-primary);
+    color: var(--white);
     position: sticky;
     top: 0;
     z-index: 50;
   }
 
-  .header-inner {
+  .header-banner {
     max-width: 1080px;
     margin: 0 auto;
+    padding: 16px 20px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    position: relative;
+    overflow: hidden;
   }
 
-  .brand h1 {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--brand-primary);
-  }
-
-  .brand p {
-    font-size: 11px;
-    color: var(--text-sub);
-    letter-spacing: 0.02em;
-  }
-
-  /* フラットなセグメントタブ */
-  .mode-tabs {
+  .brand-row {
     display: flex;
-    background-color: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    padding: 3px;
-    border-radius: 6px;
-    gap: 2px;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-emblem {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-title-svg {
+    height: 40px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .header-mountain-svg {
+    width: 150px;
+    height: 52px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 下線式のフラットなタブバー */
+  .tab-bar-wrap {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mode-tabs {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
   }
 
   .tab-btn {
+    flex: 1;
     border: none;
     background: transparent;
     color: var(--text-sub);
-    padding: 6px 14px;
-    border-radius: 4px;
-    font-size: 12.5px;
+    padding: 12px 8px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s, color 0.15s;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    white-space: nowrap;
   }
 
   .tab-btn.active {
-    background-color: var(--brand-primary);
-    color: var(--white);
+    color: var(--brand-primary);
+    border-bottom-color: var(--brand-primary);
   }
 
   /* メインコンテナ */
   main {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 32px 16px 64px;
+    padding: 24px 16px 64px;
   }
 
   .view-section {
@@ -112,55 +123,50 @@
   }
 
   /* ============================
-     1. 参加者投稿画面（ミニマル＆フラット）
+     1. 参加者投稿画面（カード枠なしのクリーン＆フラット）
   ============================ */
   .post-card {
-    max-width: 460px;
+    max-width: 440px;
     margin: 0 auto;
     background-color: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 32px 24px;
+    padding: 4px 4px 24px;
   }
 
-  .step-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--brand-primary);
-    background-color: var(--brand-tint);
-    padding: 3px 10px;
-    border-radius: 4px;
-    margin-bottom: 12px;
+  .post-header-center {
+    text-align: center;
+    margin-bottom: 18px;
   }
 
   .post-title {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-main);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--brand-primary);
     margin-bottom: 4px;
   }
 
   .post-subtitle {
     font-size: 13px;
     color: var(--text-sub);
-    margin-bottom: 24px;
   }
 
-  /* 写真選択エリア（フラット枠線） */
+  /* 写真選択エリア（初期写真は入れずフラット枠線） */
   .photo-upload-box {
     border: 1.5px dashed var(--border-strong);
-    background-color: var(--bg-canvas);
-    border-radius: 6px;
-    padding: 36px 16px;
+    background-color: #f6f8f7;
+    border-radius: 12px;
+    padding: 52px 16px;
     text-align: center;
     cursor: pointer;
     transition: border-color 0.15s, background-color 0.15s;
     position: relative;
     overflow: hidden;
-    margin-bottom: 24px;
+  }
+
+  .photo-upload-box.has-image {
+    padding: 0;
+    border-style: solid;
+    border-color: var(--border-subtle);
   }
 
   .photo-upload-box:hover {
@@ -173,8 +179,8 @@
   }
 
   .upload-icon-svg {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     stroke: var(--brand-primary);
     margin-bottom: 10px;
   }
@@ -200,52 +206,91 @@
 
   .preview-container img {
     width: 100%;
-    max-height: 300px;
+    max-height: 280px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 10px;
     display: block;
   }
 
   .change-photo-btn {
     position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background-color: rgba(24, 28, 26, 0.85);
-    color: var(--white);
-    border: none;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  /* フォーム入力 */
-  .form-group {
-    margin-bottom: 24px;
-  }
-
-  .form-group label {
-    display: block;
-    font-weight: 600;
-    font-size: 13.5px;
+    bottom: 12px;
+    right: 12px;
+    background-color: rgba(255, 255, 255, 0.95);
     color: var(--text-main);
-    margin-bottom: 6px;
+    border: 1px solid var(--border-subtle);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
-  .form-group label span {
-    display: block;
-    font-weight: 400;
+  .under-photo-note {
+    text-align: center;
     font-size: 12px;
     color: var(--text-sub);
+    margin: 12px 0 18px;
+  }
+
+  /* テーマメッセージ（しずくアイコン付き） */
+  .theme-callout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .droplet-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .theme-callout-ja {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1.3;
+  }
+
+  .theme-callout-en {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  /* フォーム入力（人アイコン付き） */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .input-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-icon-svg {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-sub);
+    pointer-events: none;
   }
 
   .form-control {
     width: 100%;
     border: 1px solid var(--border-strong);
-    border-radius: 6px;
-    padding: 12px 14px;
-    font-size: 15px;
+    border-radius: 8px;
+    padding: 13px 14px 13px 40px;
+    font-size: 14.5px;
     font-family: inherit;
     background-color: var(--surface);
     color: var(--text-main);
@@ -253,23 +298,31 @@
     transition: border-color 0.15s;
   }
 
+  .form-control::placeholder {
+    color: #7c8783;
+  }
+
   .form-control:focus {
     border-color: var(--brand-primary);
   }
 
-  /* フラットボタン */
+  /* フラット送信ボタン（紙飛行機アイコン付き） */
   .submit-btn {
     width: 100%;
     background-color: var(--brand-primary);
     color: var(--white);
     border: none;
-    border-radius: 6px;
-    padding: 14px;
+    border-radius: 8px;
+    padding: 15px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.03em;
     cursor: pointer;
     transition: background-color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
   .submit-btn:hover {
@@ -278,12 +331,12 @@
 
   /* 広報・報告書利用の注意書き */
   .privacy-notice {
-    margin-top: 22px;
-    padding-top: 16px;
+    margin-top: 20px;
+    padding-top: 14px;
     border-top: 1px solid var(--border-subtle);
     font-size: 11.5px;
     color: var(--text-sub);
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   .privacy-notice p + p {
@@ -338,6 +391,136 @@
   .repost-link-btn:hover {
     background-color: var(--bg-canvas);
     border-color: var(--text-main);
+  }
+
+  /* ============================
+     スタッフ用一括追加モーダル・バー
+  ============================ */
+  .album-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 24px;
+  }
+
+  .staff-add-btn {
+    background-color: var(--surface);
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-primary);
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .staff-add-btn:hover {
+    background-color: var(--brand-tint);
+  }
+
+  .staff-panel {
+    display: none;
+    background-color: var(--surface);
+    border: 1px solid var(--brand-primary);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .staff-panel.open {
+    display: block;
+  }
+
+  .staff-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .staff-panel-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-primary);
+  }
+
+  .staff-drop-area {
+    border: 1.5px dashed var(--border-strong);
+    background-color: var(--bg-canvas);
+    border-radius: 6px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .staff-drop-area:hover {
+    border-color: var(--brand-primary);
+    background-color: var(--brand-tint);
+  }
+
+  .staff-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--brand-primary);
+    color: var(--white);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .photo-meta-row {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dl-single-btn {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .dl-single-btn:hover {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--white);
+  }
+
+  .album-notice-box {
+    background-color: var(--brand-tint);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    line-height: 1.6;
   }
 
   /* トースト通知 */
@@ -589,11 +772,31 @@
   .nav-next { right: 14px; }
 
   @media (max-width: 768px) {
+    .header-banner {
+      padding: 14px 16px;
+    }
+    .brand h1 {
+      font-size: 18px;
+    }
+    .header-mountain-svg {
+      width: 110px;
+      height: 44px;
+    }
+    .tab-btn {
+      font-size: 12px;
+      padding: 11px 4px;
+    }
     main {
-      padding: 20px 12px 48px;
+      padding: 20px 14px 48px;
     }
     .post-card {
-      padding: 24px 18px;
+      padding: 0 2px 24px;
+    }
+    .post-title {
+      font-size: 19px;
+    }
+    .theme-callout-ja {
+      font-size: 15px;
     }
     .lightbox-body {
       padding: 8px 16px 14px;
@@ -615,17 +818,29 @@
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>奥大山自然塾 Photo Share</h1>
-      <p>Oku-Daisen Nature School — My Favorite Shot of Okudaisen</p>
+  <div class="header-banner">
+    <div class="brand-row">
+      <!-- 支給SVGに差し替え（同じフォルダに mark.svg と title.svg を配置） -->
+      <img src="mark.svg" alt="奥大山自然塾" class="brand-emblem" onerror="this.style.display='none'">
+      <img src="title.svg" alt="奥大山自然塾 PHOTO SHARE" class="brand-title-svg" onerror="this.outerHTML='<div class=\'brand\'><h1>奥大山自然塾</h1><p>PHOTO SHARE</p></div>'">
     </div>
+    <!-- 大山の稜線と太陽イラスト -->
+    <svg class="header-mountain-svg" viewBox="0 0 180 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="112" cy="20" r="12" fill="#f09e3e"/>
+      <path d="M8 52 C38 46, 56 36, 76 32 C92 29, 102 36, 118 36 C134 36, 152 44, 174 52" stroke="rgba(255,255,255,0.82)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M24 52 C52 45, 70 39, 92 38 C114 37, 134 45, 162 52" stroke="rgba(255,255,255,0.45)" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="tab-bar-wrap">
     <div class="mode-tabs">
       <button class="tab-btn active" id="tabPost" onclick="switchMode('post')">
-        投稿 / Post
+        投稿 Post
       </button>
       <button class="tab-btn" id="tabGallery" onclick="switchMode('gallery')">
-        発表画面 / Gallery (<span id="countBadge">3</span>)
+        発表 Gallery (<span id="countBadge">3</span>)
+      </button>
+      <button class="tab-btn" id="tabAlbum" onclick="switchMode('album')">
+        保存 Album (<span id="albumCountBadge">4</span>)
       </button>
     </div>
   </div>
@@ -636,12 +851,13 @@
   <section id="viewPost" class="view-section active">
     <div class="post-card">
       <div id="postFormContainer">
-        <span class="step-tag">1人1枚・メールアドレス不要 / One per person, No email</span>
-        <h2 class="post-title">奥大山で見つけた とっておきの1枚</h2>
-        <p class="post-subtitle">My Favorite Shot of Okudaisen — Upload here!</p>
+        <div class="post-header-center">
+          <h2 class="post-title">奥大山で見つけた、とっておきの一枚</h2>
+          <p class="post-subtitle">My favorite photo from Okudaisen</p>
+        </div>
 
-        <!-- 写真選択 -->
-        <div class="photo-upload-box" onclick="document.getElementById('photoInput').click()">
+        <!-- 写真選択（初期写真は入れずタップ誘導のみ） -->
+        <div class="photo-upload-box" id="photoUploadBox" onclick="document.getElementById('photoInput').click()">
           <input type="file" id="photoInput" accept="image/*" onchange="handleImageSelect(event)">
           <div id="uploadPlaceholder">
             <svg class="upload-icon-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -653,27 +869,52 @@
           </div>
           <div class="preview-container" id="previewContainer">
             <img id="previewImg" src="" alt="Preview">
-            <button type="button" class="change-photo-btn">変更 / Change</button>
+            <button type="button" class="change-photo-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              選び直す Change
+            </button>
+          </div>
+        </div>
+
+        <p class="under-photo-note">1人1枚・メール不要　One photo per person · No email required</p>
+
+        <div class="theme-callout">
+          <svg class="droplet-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5Z" fill="#009c8a"/>
+            <path d="M9.2 15.2a3 3 0 0 0 2.5 2.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="theme-callout-ja">この森のために、私にできることは？</div>
+            <div class="theme-callout-en">What can I do for this forest?</div>
           </div>
         </div>
 
         <!-- ニックネーム -->
         <div class="form-group">
-          <label>
-            お名前（ニックネーム）
-            <span>Your Name / Nickname</span>
-          </label>
-          <input type="text" id="authorInput" class="form-control" placeholder="例：Alex / アレックス">
+          <div class="input-icon-wrap">
+            <svg class="input-icon-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="text" id="authorInput" class="form-control" placeholder="ニックネーム（任意）　Nickname (optional)">
+          </div>
         </div>
 
         <button type="button" class="submit-btn" onclick="submitPhoto()">
-          写真を送信する / Submit Photo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          写真を送る　Share photo
         </button>
 
         <!-- 広報・報告書利用の注意書き -->
         <div class="privacy-notice">
-          <p>※送っていただいた写真は、江府町の広報や、この取り組みの報告書に使わせていただく場合があります。使ってほしくない場合は、スタッフにお知らせください。</p>
-          <p>Your photo may be used in Kofu Town's public relations materials and in reports on this project. If you would prefer that your photo not be used, please let a staff member know.</p>
+          <p>江府町の広報や活動報告への写真の使用を希望されない方は、スタッフにお知らせください。</p>
+          <p>If you prefer not to have your photo used in Kofu Town's publicity or reports, please let a staff member know.</p>
         </div>
       </div>
 
@@ -712,9 +953,54 @@
       <!-- JSでカード生成 -->
     </div>
   </section>
+
+  <!-- 3. プログラム終了後：思い出ダウンロード（Album）ビュー -->
+  <section id="viewAlbum" class="view-section">
+    <div class="album-top-bar">
+      <div class="gallery-title">
+        <h2>本日の思い出アルバム / Today's Photo Album</h2>
+        <p>お好きな写真をダウンロードして保存できます（Tap Download to save photos to your device）</p>
+      </div>
+      <button type="button" class="staff-add-btn" onclick="toggleStaffPanel()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        運営スタッフ用：写真を追加 / Staff Upload
+      </button>
+    </div>
+
+    <!-- 運営スタッフ用：複数枚一括追加パネル -->
+    <div class="staff-panel" id="staffPanel">
+      <div class="staff-panel-header">
+        <h3>運営スタッフ用：活動写真・集合写真の追加</h3>
+        <button type="button" class="repost-link-btn" style="padding: 4px 10px;" onclick="toggleStaffPanel()">閉じる</button>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 12px;">
+        スタッフが撮影した集合写真や体験風景を複数枚まとめて追加できます（発表スライドショーには混ざらず、このダウンロード画面にのみ追加されます）。
+      </p>
+      <div class="staff-drop-area" onclick="document.getElementById('staffPhotoInput').click()">
+        <input type="file" id="staffPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleStaffUpload(event)">
+        <span class="upload-label-ja">タップして写真を選択（複数枚まとめて選択できます）</span>
+        <span class="upload-label-en">Select multiple photos from your phone or PC</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label style="font-size: 12.5px; font-weight: 600; color: var(--text-main); white-space: nowrap;">ラベル名：</label>
+        <input type="text" id="staffLabelInput" class="form-control" style="padding: 8px 12px; font-size: 13px;" value="Staff Photo / 運営スタッフ撮影">
+      </div>
+    </div>
+
+    <div class="album-notice-box">
+      <strong>保存方法 / How to save:</strong> 各写真の「保存 / Save」ボタンを押すとダウンロードできます（iPhoneの場合は、表示された画像を長押しして「写真に保存」も選べます）。
+    </div>
+
+    <div class="photo-grid" id="albumGrid">
+      <!-- JSでカード生成 -->
+    </div>
+  </section>
 </main>
 
-<!-- 3. 全画面プロジェクター投影スライドショー -->
+<!-- 4. 全画面プロジェクター投影スライドショー -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-top">
     <span class="slide-counter" id="slideCounter">1 / 3</span>
@@ -726,7 +1012,7 @@
       <img id="slideImg" src="" alt="Presentation Photo">
     </div>
     <div class="slide-bottom-caption">
-      <div class="slide-author-badge" id="slideAuthor">Name</div>
+      <div class="slide-author-badge" id="slideAuthor">Author Name</div>
     </div>
     <button class="nav-arrow nav-next" onclick="changeSlide(1)" aria-label="次へ">›</button>
   </div>
@@ -736,42 +1022,65 @@
 <div class="toast-msg" id="toastMsg"></div>
 
 <script>
-  // デモ用の初期データ（フラットなトーンのサンプル画像）
+  // フラットなベクター風景サンプル生成
+  function createSampleSvg(bgHex, labelText) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
+      <rect width="800" height="533" fill="${bgHex}"/>
+      <polygon points="0,533 260,210 520,533" fill="rgba(255,255,255,0.08)"/>
+      <polygon points="280,533 560,170 800,533" fill="rgba(255,255,255,0.14)"/>
+      <circle cx="650" cy="110" r="32" fill="rgba(255,255,255,0.18)"/>
+      <text x="400" y="485" font-family="sans-serif" font-size="18" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="2">${labelText}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  // デモ用の初期データ（参加者投稿）
   const entries = [
     {
       author: "Minh (ベトナム / Vietnam)",
-      image: createSampleSvg("#2b4c3f", "Beech Forest Walk")
+      image: createSampleSvg("#2b4c3f", "Beech Forest Walk"),
+      isStaff: false
     },
     {
       author: "Sarah (アメリカ / USA)",
-      image: createSampleSvg("#2c4a5e", "Mt. Daisen South Wall")
+      image: createSampleSvg("#2c4a5e", "Mt. Daisen South Wall"),
+      isStaff: false
     },
     {
       author: "Chen (台湾 / Taiwan)",
-      image: createSampleSvg("#3d523a", "Kitazawa Stream")
+      image: createSampleSvg("#3d523a", "Kitazawa Stream"),
+      isStaff: false
+    }
+  ];
+
+  // デモ用の初期データ（運営スタッフ撮影写真）
+  const staffPhotos = [
+    {
+      author: "Staff Photo / 集合写真",
+      image: createSampleSvg("#4a4238", "Group Photo at Okudaisen"),
+      isStaff: true
     }
   ];
 
   let selectedImageDataUrl = "";
   let currentSlideIndex = 0;
 
-  // フラットなベクター風景サンプル生成
-  function createSampleSvg(bgColor, label) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533">
-      <rect width="800" height="533" fill="${bgColor}"/>
-      <circle cx="630" cy="130" r="44" fill="rgba(255,255,255,0.12)"/>
-      <polygon points="80,533 340,220 600,533" fill="rgba(255,255,255,0.08)"/>
-      <polygon points="310,533 540,255 770,533" fill="rgba(0,0,0,0.16)"/>
-      <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="1">${label}</text>
-      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" letter-spacing="1">OKU-DAISEN SAMPLE PHOTO</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-
-  // 初期描画
+  // 初期描画（URLパラメータ ?mode=album や ?mode=gallery にも対応）
   window.onload = () => {
+    const params = new URLSearchParams(window.location.search);
+    const initialMode = params.get("mode");
+    updateCounts();
     renderGallery();
+    renderAlbum();
+    if (initialMode === "album" || initialMode === "gallery") {
+      switchMode(initialMode);
+    }
   };
+
+  function updateCounts() {
+    document.getElementById("countBadge").textContent = entries.length;
+    document.getElementById("albumCountBadge").textContent = entries.length + staffPhotos.length;
+  }
 
   // カスタムトースト表示
   function showToast(msg) {
@@ -787,10 +1096,14 @@
   function switchMode(mode) {
     document.getElementById("tabPost").classList.toggle("active", mode === "post");
     document.getElementById("tabGallery").classList.toggle("active", mode === "gallery");
+    document.getElementById("tabAlbum").classList.toggle("active", mode === "album");
     document.getElementById("viewPost").classList.toggle("active", mode === "post");
     document.getElementById("viewGallery").classList.toggle("active", mode === "gallery");
+    document.getElementById("viewAlbum").classList.toggle("active", mode === "album");
     if (mode === "gallery") {
       renderGallery();
+    } else if (mode === "album") {
+      renderAlbum();
     }
   }
 
@@ -805,6 +1118,7 @@
       document.getElementById("previewImg").src = selectedImageDataUrl;
       document.getElementById("uploadPlaceholder").style.display = "none";
       document.getElementById("previewContainer").style.display = "block";
+      document.getElementById("photoUploadBox").classList.add("has-image");
     };
     reader.readAsDataURL(file);
   }
@@ -828,14 +1142,16 @@
     } else {
       entries.push({
         author: author,
-        image: selectedImageDataUrl
+        image: selectedImageDataUrl,
+        isStaff: false
       });
     }
 
-    document.getElementById("countBadge").textContent = entries.length;
+    updateCounts();
     document.getElementById("postFormContainer").style.display = "none";
     document.getElementById("successBanner").style.display = "block";
     renderGallery();
+    renderAlbum();
   }
 
   function resetForm() {
@@ -843,6 +1159,7 @@
     document.getElementById("photoInput").value = "";
     document.getElementById("uploadPlaceholder").style.display = "block";
     document.getElementById("previewContainer").style.display = "none";
+    document.getElementById("photoUploadBox").classList.remove("has-image");
     document.getElementById("postFormContainer").style.display = "block";
     document.getElementById("successBanner").style.display = "none";
   }
@@ -863,6 +1180,78 @@
         </div>
         <div class="photo-meta">
           <div class="author-name">${escapeHtml(item.author)}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // スタッフ用追加パネル開閉
+  function toggleStaffPanel() {
+    document.getElementById("staffPanel").classList.toggle("open");
+  }
+
+  // スタッフ用複数枚一括追加処理
+  function handleStaffUpload(event) {
+    const files = Array.from(event.target.files);
+    if (!files.length) return;
+
+    const labelText = document.getElementById("staffLabelInput").value.trim() || "Staff Photo / 運営スタッフ撮影";
+    let loadedCount = 0;
+
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        staffPhotos.unshift({
+          author: labelText,
+          image: e.target.result,
+          isStaff: true
+        });
+        loadedCount++;
+        if (loadedCount === files.length) {
+          updateCounts();
+          renderAlbum();
+          showToast(`${loadedCount}枚の写真を追加しました / Added ${loadedCount} photo(s)`);
+          event.target.value = "";
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 思い出ダウンロード（Album）一覧描画
+  function renderAlbum() {
+    const grid = document.getElementById("albumGrid");
+    grid.innerHTML = "";
+
+    const allPhotos = [...staffPhotos, ...entries];
+
+    allPhotos.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "photo-item";
+      card.style.cursor = "default";
+
+      const badgeHtml = item.isStaff
+        ? `<span class="staff-badge">STAFF</span>`
+        : `<span class="entry-number">0${index + 1 - staffPhotos.length}</span>`;
+
+      const safeFileName = `okudaisen_${index + 1}.png`;
+
+      card.innerHTML = `
+        <div class="photo-thumb-wrap">
+          <img src="${item.image}" alt="${escapeHtml(item.author)}">
+          ${badgeHtml}
+        </div>
+        <div class="photo-meta-row">
+          <div class="author-name">${escapeHtml(item.author)}</div>
+          <a href="${item.image}" download="${safeFileName}" class="dl-single-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            保存 / Save
+          </a>
         </div>
       `;
       grid.appendChild(card);
